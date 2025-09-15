@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- ================================ -->
+    <!-- BASIC META TAGS & CONFIGURATION -->
+    <!-- ================================ -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Project Management: Certification and Beyond</title>
+
+    <!-- ======================== -->
+    <!-- EXTERNAL DEPENDENCIES   -->
+    <!-- ======================== -->
+    <!-- Tailwind CSS v4 for utility-first styling -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Font preloading for improved Core Web Vitals performance -->
+    <!-- These fonts are loaded before the page renders to prevent FOUC -->
+    <link rel="preload" href="fonts/Gilroy-Light.otf" as="font" type="font/otf" crossorigin>
+    <link rel="preload" href="fonts/Gilroy-ExtraBold.otf" as="font" type="font/otf" crossorigin>
+
+    <!-- ==================== -->
+    <!-- FAVICON DECLARATIONS -->
+    <!-- ==================== -->
+    <!-- Multiple favicon formats for cross-browser and device compatibility -->
+    <link rel="icon" type="image/png" href="images/favicon/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="images/favicon/favicon.svg" />
+    <link rel="shortcut icon" href="images/favicon/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="images/favicon/apple-touch-icon.png" />
+    <link rel="manifest" href="images/favicon/site.webmanifest" />
+</head>
+<style>
+    /* ================================ */
+    /* CSS CUSTOM PROPERTIES (VARIABLES) */
+    /* ================================ */
+    :root {
+        /* Color palette - Update these variables to change the entire site's color scheme */
+        --color-main-bg: #f0f0f0;      /* Light gray background for main sections */
+        --color-main-text: #304661;    /* Dark blue-gray for primary text */
+        --color-cta-bg: #D7DFED;       /* Light blue background for call-to-action sections */
+        --color-primary-blue: #304661; /* Primary brand blue for buttons and highlights */
+        --color-accent-blue: #4784d0;  /* Accent blue for borders and secondary elements */
+        --color-hover-blue: #3b82f6;   /* Hover state blue for interactive elements */
+        
+        /* Typography system with fallback fonts for better compatibility */
+        --font-light: "Gilroy-light", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        --font-bold: "Gilroy-extrabold", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    /* =================== */
+    /* CUSTOM FONT LOADING */
+    /* =================== */
+    /* Custom Gilroy font faces - brand typography */
+    /* font-display: swap prevents invisible text during font swap period */
+    @font-face {
+        font-family: "Gilroy-light";
+        src: url("fonts/Gilroy-Light.otf") format("truetype");
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap; /* Improves loading performance */
+    }
+    
+    @font-face {
+        font-family: "Gilroy-extrabold";
+        src: url("fonts/Gilroy-ExtraBold.otf") format("truetype");
+        font-weight: 700;
+        font-style: normal;
+        font-display: swap; /* Improves loading performance */
+    }
+
+    /* ===================== */
+    /* GLOBAL BASE STYLES   */
+    /* ===================== */
+    /* Enable smooth scrolling for anchor links and general navigation */
+    * {
+        scroll-behavior: smooth;
+    }
+
+    p {
+        margin-bottom: 1rem;
+    }
+
+    ul > li {
+        list-style-type: disc;
+        list-style-position: inside;
+    }
+
+    /* Base body typography using custom font with good line height for readability */
+    body {
+        font-family: var(--font-light);
+        font-weight: 400;
+        line-height: 1.6; /* Improves readability */
+    }
+    
+    /* All headings use the bold Gilroy font with tighter line height */
+    h1, h2, h3, h4, h5, h6 {
+        font-family: var(--font-bold);
+        font-weight: 700;
+        line-height: 1.2; /* Tighter line height for headings */
+    }
+    
+    /* Utility class for applying bold font throughout the site */
+    .font-bold {
+        font-family: var(--font-bold);
+        font-weight: 700;
+    }
+    
+    /* ====================== */
+    /* CUSTOM UTILITY CLASSES */
+    /* ====================== */
+    /* These extend Tailwind with brand-specific colors and styles */
+    
+    /* Main background color used across sections */
+    .bg-main {
+        background-color: var(--color-main-bg);
+    }
+    
+    /* Primary text color for headings and important content */
+    .text-main {
+        color: var(--color-main-text);
+    }
+    
+    /* Call-to-action section background color */
+    .bg-cta {
+        background-color: var(--color-cta-bg);
+    }
+    
+    /* Primary brand blue background for buttons and highlights */
+    .bg-blue {
+        background-color: var(--color-primary-blue);
+    }
+    
+    /* Accent blue border for selected/focused elements */
+    .border-blue {
+        border: 2px solid var(--color-accent-blue);
+    }
+
+    /* ======================== */
+    /* COMPONENT SPECIFIC STYLES */
+    /* ======================== */
+    
+    /* Primary button styling with hover and focus states */
+    .btn-primary {
+        background-color: var(--color-primary-blue);
+        transition: all 0.3s ease; /* Smooth transitions for all properties */
+    }
+
+    /* Button hover effect with subtle lift and color change */
+    .btn-primary:hover {
+        background-color: var(--color-hover-blue);
+        transform: translateY(-1px); /* Subtle lift effect */
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); /* Enhanced shadow */
+    }
+
+    /* Focus state for keyboard navigation accessibility */
+    .btn-primary:focus {
+        outline: 2px solid var(--color-accent-blue);
+        outline-offset: 2px;
+    }
+
+    /* Interactive image grid items with hover effects */
+    .image-grid-item {
+        transition: all 0.2s ease;
+        cursor: pointer;
+    }
+
+    /* Image hover effect for better user feedback */
+    .image-grid-item:hover {
+        transform: scale(1.05); /* Subtle zoom effect */
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Add depth on hover */
+    }
+
+    /* Loading state utility class */
+    .loading {
+        opacity: 0.5;
+        pointer-events: none; /* Prevent interaction during loading */
+    }
+
+    /* ========================== */
+    /* ACCESSIBILITY & PERFORMANCE */
+    /* ========================== */
+    /* Respect user's motion preferences for accessibility */
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+        }
+    }
+</style>
+<body>
+    <main class="max-w-7xl mx-auto p-12 mb-12">
+        <header>
+            <img src="images/cover.png" alt="System Architecture for DevOps Engineers" class="w-full h-80 object-cover rounded-lg shadow-lg">
+        </header>
+        <section class="flex flex-col lg:flex-row gap-8 mt-8">
+            <article class="lg:flex-[3]">
+                <h1 class="text-main text-3xl md:text-4xl mb-4 text-gray-900">Project Management: Certification and Beyond</h1>
+                <div class="flex items-center text-gray-600 text-sm mb-4">
+                    <span>Published on</span>
+                    <time datetime="2025-01-15" class="ml-2">January 15, 2025</time>
+                    <span class="mx-2">•</span>
+                    <span>12 min read</span>
+                </div>
+                <div class="flex flex-wrap gap-2 mb-12">
+                    <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">Project Management</span>
+                    <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">Certification</span>
+                    <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">Career Development</span>
+                </div>
+
+                <!-- Article Content -->
+                <div class="max-w-none prose prose-lg">
+                    <p class="text-gray-700 mb-6">In today's fast-paced business world, effective project management is the bridge between vision and reality. Whether in technology, construction, healthcare, or finance, skilled project managers are the difference between a project that thrives and one that fails.</p>
+
+                    <h2 class="text-main text-2xl text-gray-900 mt-8 mb-4">What is Project Management?</h2>
+
+                    <p class="text-gray-700 mb-6">Project management is the discipline of planning, organizing, and leading resources to achieve specific objectives within scope, time, and budget. The process is typically broken down into five key stages:</p>
+
+                    <div class="bg-gray-100 p-6 rounded-lg mb-6">
+                        <ol class="list-decimal ml-6 space-y-3">
+                            <li><strong>Initiation:</strong> Define project goals, stakeholders, and feasibility</li>
+                            <li><strong>Planning:</strong> Build timelines, budgets, and resource plans</li>
+                            <li><strong>Execution:</strong> Coordinate teams and resources to deliver work packages</li>
+                            <li><strong>Monitoring & Controlling:</strong> Track performance, manage risks, adjust plans</li>
+                            <li><strong>Closing:</strong> Finalize deliverables, gather lessons learned, and close the project formally</li>
+                        </ol>
+                    </div>
+
+                    <h2 class="text-main text-2xl text-gray-900 mt-8 mb-4">Why Project Management Matters</h2>
+
+                    <p class="text-gray-700 mb-4">Strong project management delivers tangible business value:</p>
+
+                    <ul class="list-disc ml-6 mb-6 space-y-2">
+                        <li><strong>On-time, on-budget delivery:</strong> Ensures projects meet their commitments</li>
+                        <li><strong>Improved collaboration:</strong> Enhances team communication and coordination</li>
+                        <li><strong>Risk reduction:</strong> Minimizes costly overruns and project failures</li>
+                        <li><strong>Strategic alignment:</strong> Connects projects with business objectives</li>
+                        <li><strong>Stakeholder satisfaction:</strong> Boosts ROI and client relationships</li>
+                    </ul>
+
+                    <h2 class="text-main text-2xl text-gray-900 mt-8 mb-4">Real-World Applications</h2>
+
+                    <p class="text-gray-700 mb-4">Project management skills are valuable across industries:</p>
+
+                    <div class="overflow-x-auto mb-6">
+                        <table class="w-full border-collapse border border-gray-300">
+                            <thead>
+                                <tr class="bg-gray-100">
+                                    <th class="border border-gray-300 px-4 py-2 text-left font-semibold">Industry</th>
+                                    <th class="border border-gray-300 px-4 py-2 text-left font-semibold">Project Management Use Case</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="border border-gray-300 px-4 py-2">IT & Software</td>
+                                    <td class="border border-gray-300 px-4 py-2">Agile sprints, DevOps integration, cloud migrations</td>
+                                </tr>
+                                <tr class="bg-gray-50">
+                                    <td class="border border-gray-300 px-4 py-2">Cybersecurity</td>
+                                    <td class="border border-gray-300 px-4 py-2">Incident response planning, compliance projects (ISO 27001, NIST), SOC implementation</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-gray-300 px-4 py-2">Construction & Engineering</td>
+                                    <td class="border border-gray-300 px-4 py-2">Large infrastructure projects, EPC delivery</td>
+                                </tr>
+                                <tr class="bg-gray-50">
+                                    <td class="border border-gray-300 px-4 py-2">Healthcare</td>
+                                    <td class="border border-gray-300 px-4 py-2">EMR implementation, compliance projects</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-gray-300 px-4 py-2">Finance</td>
+                                    <td class="border border-gray-300 px-4 py-2">Regulatory initiatives, digital transformation</td>
+                                </tr>
+                                <tr class="bg-gray-50">
+                                    <td class="border border-gray-300 px-4 py-2">Manufacturing</td>
+                                    <td class="border border-gray-300 px-4 py-2">Product launches, supply chain optimization</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h2 class="text-main text-2xl text-gray-900 mt-8 mb-4">Essential Skills & Learning Paths</h2>
+
+                    <h3 class="text-main text-xl text-gray-800 mt-6 mb-3">Core Skills for Project Managers</h3>
+                    <ul class="list-disc ml-6 mb-6 space-y-2">
+                        <li>Planning & scheduling</li>
+                        <li>Budgeting & cost control</li>
+                        <li>Risk management</li>
+                        <li>Stakeholder communication</li>
+                        <li>Leadership & team management</li>
+                        <li>Agile & hybrid methodologies</li>
+                    </ul>
+
+                    <h3 class="text-main text-xl text-gray-800 mt-6 mb-3">Sample Learning Path</h3>
+                    <div class="space-y-4 mb-6">
+                        <div class="bg-green-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-green-800 mb-2">Beginner Level</h4>
+                            <p class="text-green-700">Google Project Management Professional Certificate, CompTIA Project+, PMI CAPM®</p>
+                        </div>
+                        <div class="bg-yellow-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-yellow-800 mb-2">Intermediate Level</h4>
+                            <p class="text-yellow-700">PRINCE2 Practitioner, PMI-ACP®, CSM®</p>
+                        </div>
+                        <div class="bg-red-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-red-800 mb-2">Advanced Level</h4>
+                            <p class="text-red-700">PMP®, PgMP®, PfMP®</p>
+                        </div>
+                    </div>
+
+                    <h2 class="text-main text-2xl text-gray-900 mt-8 mb-4">Top Certification Organizations</h2>
+
+                    <div class="overflow-x-auto mb-6">
+                        <table class="w-full border-collapse border border-gray-300 text-sm">
+                            <thead>
+                                <tr class="bg-gray-100">
+                                    <th class="border border-gray-300 px-3 py-2 text-left font-semibold">#</th>
+                                    <th class="border border-gray-300 px-3 py-2 text-left font-semibold">Organization</th>
+                                    <th class="border border-gray-300 px-3 py-2 text-left font-semibold">Key Certifications</th>
+                                    <th class="border border-gray-300 px-3 py-2 text-left font-semibold">Focus Area</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="border border-gray-300 px-3 py-2">1</td>
+                                    <td class="border border-gray-300 px-3 py-2">PMI</td>
+                                    <td class="border border-gray-300 px-3 py-2">CAPM®, PMP®, PgMP®, PfMP®, PMI-ACP®</td>
+                                    <td class="border border-gray-300 px-3 py-2">Broadest PM portfolio; Agile & Construction tracks</td>
+                                </tr>
+                                <tr class="bg-gray-50">
+                                    <td class="border border-gray-300 px-3 py-2">2</td>
+                                    <td class="border border-gray-300 px-3 py-2">PeopleCert / AXELOS</td>
+                                    <td class="border border-gray-300 px-3 py-2">PRINCE2®, PRINCE2 Agile®, MSP®, MoP®</td>
+                                    <td class="border border-gray-300 px-3 py-2">Governance & methodology</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-gray-300 px-3 py-2">3</td>
+                                    <td class="border border-gray-300 px-3 py-2">IPMA</td>
+                                    <td class="border border-gray-300 px-3 py-2">Level A-D</td>
+                                    <td class="border border-gray-300 px-3 py-2">Competence-based 4-level framework</td>
+                                </tr>
+                                <tr class="bg-gray-50">
+                                    <td class="border border-gray-300 px-3 py-2">4</td>
+                                    <td class="border border-gray-300 px-3 py-2">Scrum Alliance</td>
+                                    <td class="border border-gray-300 px-3 py-2">CSM®, CSPO®, CSP®</td>
+                                    <td class="border border-gray-300 px-3 py-2">Agile roles in PM</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-gray-300 px-3 py-2">5</td>
+                                    <td class="border border-gray-300 px-3 py-2">CompTIA</td>
+                                    <td class="border border-gray-300 px-3 py-2">Project+ (PK0-005), Project Management Essentials</td>
+                                    <td class="border border-gray-300 px-3 py-2">Entry/associate PM for IT contexts</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h2 class="text-main text-2xl text-gray-900 mt-8 mb-4">Career Progression</h2>
+
+                    <div class="space-y-4 mb-6">
+                        <div class="border-l-4 border-blue-500 pl-4">
+                            <h4 class="font-semibold text-gray-800">Project Coordinator</h4>
+                            <p class="text-gray-600 text-sm">Entry-level • Scheduling, documentation, reporting</p>
+                        </div>
+                        <div class="border-l-4 border-green-500 pl-4">
+                            <h4 class="font-semibold text-gray-800">Junior Project Manager</h4>
+                            <p class="text-gray-600 text-sm">Beginner-Intermediate • Lead small projects/workstreams</p>
+                        </div>
+                        <div class="border-l-4 border-yellow-500 pl-4">
+                            <h4 class="font-semibold text-gray-800">Project Manager</h4>
+                            <p class="text-gray-600 text-sm">Intermediate • Full lifecycle management, budgets, stakeholders</p>
+                        </div>
+                        <div class="border-l-4 border-orange-500 pl-4">
+                            <h4 class="font-semibold text-gray-800">Program Manager</h4>
+                            <p class="text-gray-600 text-sm">Advanced • Manage related projects for strategic outcomes</p>
+                        </div>
+                        <div class="border-l-4 border-red-500 pl-4">
+                            <h4 class="font-semibold text-gray-800">PMO Director</h4>
+                            <p class="text-gray-600 text-sm">Executive • Set governance, frameworks, manage PMO staff</p>
+                        </div>
+                    </div>
+
+                    <h2 class="text-main text-2xl text-gray-900 mt-8 mb-4">Future Trends in Project Management</h2>
+
+                    <ul class="list-disc ml-6 mb-6 space-y-3">
+                        <li><strong>AI-Powered Project Management:</strong> Automated scheduling, predictive risk alerts, performance forecasting</li>
+                        <li><strong>Hybrid Methodologies:</strong> Combining Agile flexibility with Waterfall structure</li>
+                        <li><strong>Sustainability & ESG Projects:</strong> Green project management certifications gaining traction</li>
+                        <li><strong>Remote Work Evolution:</strong> Tools for distributed, asynchronous teams</li>
+                        <li><strong>Cybersecurity-Driven PM:</strong> Rising demand for project managers to lead security compliance projects</li>
+                        <li><strong>Data-Driven PM:</strong> Real-time dashboards for executive decision-making</li>
+                    </ul>
+
+                    <h2 class="text-main text-2xl text-gray-900 mt-8 mb-4">Recommended Tools & Technologies</h2>
+
+                    <div class="grid md:grid-cols-2 gap-4 mb-6">
+                        <div class="bg-blue-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-blue-800 mb-2">AI-Enhanced Tools</h4>
+                            <ul class="text-blue-700 text-sm space-y-1">
+                                <li>• ClickUp AI – Automates task creation</li>
+                                <li>• Notion AI – Summarizes project docs</li>
+                                <li>• Asana + AI – Predicts at-risk tasks</li>
+                            </ul>
+                        </div>
+                        <div class="bg-green-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-green-800 mb-2">Traditional PM Tools</h4>
+                            <ul class="text-green-700 text-sm space-y-1">
+                                <li>• Monday.com – Customizable boards</li>
+                                <li>• Jira – Advanced roadmaps</li>
+                                <li>• Miro – Collaborative planning</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <h2 class="text-main text-2xl text-gray-900 mt-8 mb-4">Getting Started</h2>
+
+                    <p class="text-gray-700 mb-4">Ready to begin your project management journey? Here's your roadmap:</p>
+
+                    <ol class="list-decimal ml-6 mb-6 space-y-2">
+                        <li><strong>Assess your current skills:</strong> Identify gaps in planning, communication, and leadership</li>
+                        <li><strong>Choose a certification path:</strong> Start with entry-level certifications like Google PM Certificate or CAPM®</li>
+                        <li><strong>Gain practical experience:</strong> Volunteer for small projects in your current role</li>
+                        <li><strong>Build your network:</strong> Join PMI chapters or local project management groups</li>
+                        <li><strong>Continuous learning:</strong> Stay updated with industry trends and methodologies</li>
+                    </ol>
+
+                    <h2 class="text-main text-2xl text-gray-900 mt-8 mb-4">Conclusion</h2>
+
+                    <p class="text-gray-700 mb-6">Project management remains one of the most future-proof career paths in today's business landscape. The combination of technical skills, leadership capabilities, and strategic thinking makes project managers invaluable across all industries.</p>
+
+                    <p class="text-gray-700 mb-6">Whether you're just starting your first project or leading a global portfolio, the right combination of skills, tools, and certifications can accelerate your career trajectory. The key is to start with solid fundamentals, gain practical experience, and continuously adapt to emerging trends and technologies.</p>
+
+                    <!-- Horizontal ad -->
+                     <img src="images/horizontal-Ad.png" alt="" class="w-full object-cover rounded-lg shadow-lg">
+                </div>
+            </article>
+            <aside class="lg:flex-1 lg:sticky lg:top-8 lg:max-h-screen lg:overflow-y-auto">
+                <!-- Author Info -->
+                <div class="mb-6">
+                    <div class="flex items-center mb-3">
+                        <img class="w-12" src="images/logo-symbol.svg" alt="">
+                        <div class="ml-3">
+                            <div class="font-bold text-main">Grytte</div>
+                            <div class="text-sm text-gray-600">The educational network</div>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-700">Grytte is a professional networking and educational platform that connects students, professionals, and organizations. It helps users discover and follow industry organizations, find professional certifications, and locate training providers and educational institutions.</p>
+                </div>
+                <!-- Vertical ad -->
+                <img src="images/vertical-ad.png" alt="" class="w-full object-cover rounded-lg shadow-lg">
+            </aside>
+        </section>
+    </main>
+    <footer class="w-full flex text-main bg-[#BCC6D9] text-main p-12">
+        <div class="w-full">
+        <div class="flex justify-between items-center mb-6">
+            <p class="font-bold text-xl">Grytte, Inc.</p>
+        </div>
+        <div class="mb-8">
+            <p>Headquarters:</p>
+            <p>100 East Pine Street, Suite #110,</p>
+            <p>Orlando, FL 32801 USA</p>
+        </div>
+        <div class="mb-8">
+            <p>General Email:</p>
+            <p>info@grytte.com</p>
+        </div>
+        <div class="mb-8">
+            <p>Industry & Academic Partnerships:</p>
+            <p>partners@grytte.com</p>
+        </div>
+        <div class="mb-8">
+            <p class="mb-2">Follow Grytte</p>
+            <div class="flex gap-3">
+            <a href="https://www.facebook.com/grytteinc" target="_blank" rel="noopener noreferrer">
+                <img src="images/icons/facebook-icon.svg" alt="Facebook" class="w-12">
+            </a>
+            <a href="https://www.linkedin.com/company/grytteinc/" target="_blank" rel="noopener noreferrer">
+                <img src="images/icons/linkedin-icon.svg" alt="linkedin" class="w-12">
+            </a>
+            <a href="https://www.grytte.com/" target="_blank" rel="noopener noreferrer">
+                <img src="images/icons/logo-symbol-grytte.svg" alt="grytte" class="w-12">
+            </a>
+            <a href="https://www.youtube.com/@GRYTTEINC" target="_blank" rel="noopener noreferrer">
+                <img src="images/icons/youtube-icon.svg" alt="youtube" class="w-12">
+            </a>
+            <a href="https://www.pinterest.com/grytteinc/" target="_blank" rel="noopener noreferrer">
+                <img src="images/icons/pinterest-icon.svg" alt="pinterest" class="w-12">
+            </a>
+            <a href="https://www.reddit.com/user/grytte_inc/" target="_blank" rel="noopener noreferrer">
+                <img src="images/icons/reddit-icon.svg" alt="reddit" class="w-12">
+            </a>
+            </div>
+        </div>
+        <div>
+            <p>Grytte © 2025</p>
+        </div>
+        </div>
+        <div class="hidden lg:flex w-full justify-end items-center">
+        <img src="images/logo-symbol.svg" alt="grytte" class="w-1/3 h-auto opacity-10">
+        </div>
+    </footer>
+</body>
+</html>
