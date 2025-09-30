@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- ================================ -->
+    <!-- BASIC META TAGS & CONFIGURATION -->
+    <!-- ================================ -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Grytte Blog - Professional Development & Education</title>
+
+    <!-- ======================== -->
+    <!-- EXTERNAL DEPENDENCIES   -->
+    <!-- ======================== -->
+    <!-- Tailwind CSS v4 for utility-first styling -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Font preloading for improved Core Web Vitals performance -->
+    <!-- These fonts are loaded before the page renders to prevent FOUC -->
+    <link rel="preload" href="fonts/Gilroy-Light.otf" as="font" type="font/otf" crossorigin>
+    <link rel="preload" href="fonts/Gilroy-ExtraBold.otf" as="font" type="font/otf" crossorigin>
+
+    <!-- ==================== -->
+    <!-- FAVICON DECLARATIONS -->
+    <!-- ==================== -->
+    <!-- Multiple favicon formats for cross-browser and device compatibility -->
+    <link rel="icon" type="image/png" href="images/favicon/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="images/favicon/favicon.svg" />
+    <link rel="shortcut icon" href="images/favicon/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="images/favicon/apple-touch-icon.png" />
+    <link rel="manifest" href="images/favicon/site.webmanifest" />
+</head>
+<style>
+    /* ================================ */
+    /* CSS CUSTOM PROPERTIES (VARIABLES) */
+    /* ================================ */
+    :root {
+        /* Color palette - Update these variables to change the entire site's color scheme */
+        --color-main-bg: #f0f0f0;      /* Light gray background for main sections */
+        --color-main-text: #304661;    /* Dark blue-gray for primary text */
+        --color-cta-bg: #D7DFED;       /* Light blue background for call-to-action sections */
+        --color-primary-blue: #304661; /* Primary brand blue for buttons and highlights */
+        --color-accent-blue: #4784d0;  /* Accent blue for borders and secondary elements */
+        --color-hover-blue: #3b82f6;   /* Hover state blue for interactive elements */
+        
+        /* Typography system with fallback fonts for better compatibility */
+        --font-light: "Gilroy-light", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        --font-bold: "Gilroy-extrabold", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    /* =================== */
+    /* CUSTOM FONT LOADING */
+    /* =================== */
+    /* Custom Gilroy font faces - brand typography */
+    /* font-display: swap prevents invisible text during font swap period */
+    @font-face {
+        font-family: "Gilroy-light";
+        src: url("fonts/Gilroy-Light.otf") format("truetype");
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap; /* Improves loading performance */
+    }
+    
+    @font-face {
+        font-family: "Gilroy-extrabold";
+        src: url("fonts/Gilroy-ExtraBold.otf") format("truetype");
+        font-weight: 700;
+        font-style: normal;
+        font-display: swap; /* Improves loading performance */
+    }
+
+    /* ===================== */
+    /* GLOBAL BASE STYLES   */
+    /* ===================== */
+    /* Enable smooth scrolling for anchor links and general navigation */
+    * {
+        scroll-behavior: smooth;
+    }
+
+    p {
+        margin-bottom: 1rem;
+    }
+
+    ul > li {
+        list-style-type: disc;
+        list-style-position: inside;
+    }
+
+    /* Base body typography using custom font with good line height for readability */
+    body {
+        font-family: var(--font-light);
+        font-weight: 400;
+        line-height: 1.6; /* Improves readability */
+    }
+    
+    /* All headings use the bold Gilroy font with tighter line height */
+    h1, h2, h3, h4, h5, h6 {
+        font-family: var(--font-bold);
+        font-weight: 700;
+        line-height: 1.2; /* Tighter line height for headings */
+    }
+    
+    /* Utility class for applying bold font throughout the site */
+    .font-bold {
+        font-family: var(--font-bold);
+        font-weight: 700;
+    }
+    
+    /* ====================== */
+    /* CUSTOM UTILITY CLASSES */
+    /* ====================== */
+    /* These extend Tailwind with brand-specific colors and styles */
+    
+    /* Main background color used across sections */
+    .bg-main {
+        background-color: var(--color-main-bg);
+    }
+    
+    /* Primary text color for headings and important content */
+    .text-main {
+        color: var(--color-main-text);
+    }
+    
+    /* Call-to-action section background color */
+    .bg-cta {
+        background-color: var(--color-cta-bg);
+    }
+    
+    /* Primary brand blue background for buttons and highlights */
+    .bg-blue {
+        background-color: var(--color-primary-blue);
+    }
+    
+    /* Accent blue border for selected/focused elements */
+    .border-blue {
+        border: 2px solid var(--color-accent-blue);
+    }
+
+    /* ======================== */
+    /* COMPONENT SPECIFIC STYLES */
+    /* ======================== */
+    
+    /* Primary button styling with hover and focus states */
+    .btn-primary {
+        background-color: var(--color-primary-blue);
+        transition: all 0.3s ease; /* Smooth transitions for all properties */
+    }
+
+    /* Button hover effect with subtle lift and color change */
+    .btn-primary:hover {
+        background-color: var(--color-hover-blue);
+        transform: translateY(-1px); /* Subtle lift effect */
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); /* Enhanced shadow */
+    }
+
+    /* Focus state for keyboard navigation accessibility */
+    .btn-primary:focus {
+        outline: 2px solid var(--color-accent-blue);
+        outline-offset: 2px;
+    }
+
+    /* Interactive card items with hover effects */
+    .blog-card {
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+
+    /* Card hover effect for better user feedback */
+    .blog-card:hover {
+        transform: translateY(-4px); /* Subtle lift effect */
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15); /* Enhanced shadow */
+    }
+
+    /* Tag hover effects */
+    .tag-item {
+        transition: all 0.2s ease;
+        cursor: pointer;
+    }
+
+    .tag-item:hover {
+        background-color: var(--color-accent-blue);
+        color: white;
+        transform: scale(1.05);
+    }
+
+    /* Loading state utility class */
+    .loading {
+        opacity: 0.5;
+        pointer-events: none; /* Prevent interaction during loading */
+    }
+
+    /* ========================== */
+    /* ACCESSIBILITY & PERFORMANCE */
+    /* ========================== */
+    /* Respect user's motion preferences for accessibility */
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+        }
+    }
+</style>
+<body>
+    <main class="max-w-7xl mx-auto p-12 mb-12">
+        <section class="flex flex-col lg:flex-row gap-8">
+            <!-- Main Content Area -->
+            <div class="lg:flex-[3]">
+                <!-- Featured Article -->
+                <div class="mb-12">
+                    <h2 class="text-main text-2xl mb-6 font-bold">Featured Article</h2>
+                    <article class="blog-card bg-white rounded-lg shadow-lg overflow-hidden">
+                        <img src="images/cover.png" alt="Project Management: Certification and Beyond" class="w-full h-64 object-cover">
+                        <div class="p-6">
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">Project Management</span>
+                                <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">Certification</span>
+                                <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">Career Development</span>
+                            </div>
+                            <h3 class="text-main text-2xl font-bold mb-3 hover:text-blue-600 transition-colors">
+                                <a href="#">Project Management: Certification and Beyond</a>
+                            </h3>
+                            <p class="text-gray-600 mb-4 leading-relaxed">In today's fast-paced business world, effective project management is the bridge between vision and reality. Discover the essential skills, certifications, and career paths...</p>
+                            <div class="flex items-center text-gray-500 text-sm">
+                                <time datetime="2025-01-15">January 15, 2025</time>
+                                <span class="mx-2">•</span>
+                                <span>12 min read</span>
+                                <span class="mx-2">•</span>
+                                <span>By Grytte</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Recent Articles Grid -->
+                <div class="mb-12">
+                    <h2 class="text-main text-2xl mb-6 font-bold">Recent Articles</h2>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <!-- Article 1 -->
+                        <article class="blog-card bg-white rounded-lg shadow-lg overflow-hidden">
+                            <img src="images/cover.png" alt="DevOps System Architecture" class="w-full h-48 object-cover">
+                            <div class="p-6">
+                                <div class="flex flex-wrap gap-2 mb-3">
+                                    <span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs">DevOps</span>
+                                    <span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs">System Architecture</span>
+                                </div>
+                                <h3 class="text-main text-xl font-bold mb-2 hover:text-blue-600 transition-colors">
+                                    <a href="#">System Architecture Fundamentals for DevOps Engineers</a>
+                                </h3>
+                                <p class="text-gray-600 text-sm mb-4">Understanding system architecture transforms you from someone who follows commands to someone who designs solutions...</p>
+                                <div class="flex items-center text-gray-500 text-xs">
+                                    <time datetime="2025-01-10">January 10, 2025</time>
+                                    <span class="mx-2">•</span>
+                                    <span>8 min read</span>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Article 2 -->
+                        <article class="blog-card bg-white rounded-lg shadow-lg overflow-hidden">
+                            <img src="images/cover.png" alt="Cybersecurity Certifications" class="w-full h-48 object-cover">
+                            <div class="p-6">
+                                <div class="flex flex-wrap gap-2 mb-3">
+                                    <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded-full text-xs">Cybersecurity</span>
+                                    <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded-full text-xs">Certification</span>
+                                </div>
+                                <h3 class="text-main text-xl font-bold mb-2 hover:text-blue-600 transition-colors">
+                                    <a href="#">Top Cybersecurity Certifications for 2025</a>
+                                </h3>
+                                <p class="text-gray-600 text-sm mb-4">Navigate the cybersecurity certification landscape and choose the right path for your career goals and experience level...</p>
+                                <div class="flex items-center text-gray-500 text-xs">
+                                    <time datetime="2025-01-08">January 8, 2025</time>
+                                    <span class="mx-2">•</span>
+                                    <span>10 min read</span>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Article 3 -->
+                        <article class="blog-card bg-white rounded-lg shadow-lg overflow-hidden">
+                            <img src="images/cover.png" alt="Cloud Computing Career Guide" class="w-full h-48 object-cover">
+                            <div class="p-6">
+                                <div class="flex flex-wrap gap-2 mb-3">
+                                    <span class="bg-red-100 text-red-800 px-2 py-1 rounded-full text-xs">Cloud Computing</span>
+                                    <span class="bg-red-100 text-red-800 px-2 py-1 rounded-full text-xs">Career</span>
+                                </div>
+                                <h3 class="text-main text-xl font-bold mb-2 hover:text-blue-600 transition-colors">
+                                    <a href="#">Breaking into Cloud Computing: A Complete Guide</a>
+                                </h3>
+                                <p class="text-gray-600 text-sm mb-4">From AWS to Azure to Google Cloud, discover the skills and certifications you need to launch a successful cloud career...</p>
+                                <div class="flex items-center text-gray-500 text-xs">
+                                    <time datetime="2025-01-05">January 5, 2025</time>
+                                    <span class="mx-2">•</span>
+                                    <span>15 min read</span>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Article 4 -->
+                        <article class="blog-card bg-white rounded-lg shadow-lg overflow-hidden">
+                            <img src="images/cover.png" alt="Data Science Skills" class="w-full h-48 object-cover">
+                            <div class="p-6">
+                                <div class="flex flex-wrap gap-2 mb-3">
+                                    <span class="bg-orange-100 text-orange-800 px-2 py-1 rounded-full text-xs">Data Science</span>
+                                    <span class="bg-orange-100 text-orange-800 px-2 py-1 rounded-full text-xs">Skills</span>
+                                </div>
+                                <h3 class="text-main text-xl font-bold mb-2 hover:text-blue-600 transition-colors">
+                                    <a href="#">Essential Data Science Skills for 2025</a>
+                                </h3>
+                                <p class="text-gray-600 text-sm mb-4">Python, R, machine learning, and beyond - master the technical and soft skills that matter most in today's data science landscape...</p>
+                                <div class="flex items-center text-gray-500 text-xs">
+                                    <time datetime="2025-01-03">January 3, 2025</time>
+                                    <span class="mx-2">•</span>
+                                    <span>11 min read</span>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Article 5 -->
+                        <article class="blog-card bg-white rounded-lg shadow-lg overflow-hidden">
+                            <img src="images/cover.png" alt="Remote Work Productivity" class="w-full h-48 object-cover">
+                            <div class="p-6">
+                                <div class="flex flex-wrap gap-2 mb-3">
+                                    <span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded-full text-xs">Remote Work</span>
+                                    <span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded-full text-xs">Productivity</span>
+                                </div>
+                                <h3 class="text-main text-xl font-bold mb-2 hover:text-blue-600 transition-colors">
+                                    <a href="#">Mastering Remote Work: Tools and Strategies</a>
+                                </h3>
+                                <p class="text-gray-600 text-sm mb-4">Transform your home office into a productivity powerhouse with proven tools, techniques, and habits for remote success...</p>
+                                <div class="flex items-center text-gray-500 text-xs">
+                                    <time datetime="2024-12-30">December 30, 2024</time>
+                                    <span class="mx-2">•</span>
+                                    <span>9 min read</span>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Article 6 -->
+                        <article class="blog-card bg-white rounded-lg shadow-lg overflow-hidden">
+                            <img src="images/cover.png" alt="AI in Business" class="w-full h-48 object-cover">
+                            <div class="p-6">
+                                <div class="flex flex-wrap gap-2 mb-3">
+                                    <span class="bg-indigo-100 text-indigo-800 px-2 py-1 rounded-full text-xs">AI</span>
+                                    <span class="bg-indigo-100 text-indigo-800 px-2 py-1 rounded-full text-xs">Business Strategy</span>
+                                </div>
+                                <h3 class="text-main text-xl font-bold mb-2 hover:text-blue-600 transition-colors">
+                                    <a href="#">AI Integration in Modern Business</a>
+                                </h3>
+                                <p class="text-gray-600 text-sm mb-4">Explore practical applications of artificial intelligence in business operations and learn how to prepare for an AI-driven future...</p>
+                                <div class="flex items-center text-gray-500 text-xs">
+                                    <time datetime="2024-12-28">December 28, 2024</time>
+                                    <span class="mx-2">•</span>
+                                    <span>13 min read</span>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- Pagination -->
+                <div class="flex justify-center items-center space-x-4 mb-8">
+                    <button class="px-4 py-2 text-gray-500 hover:text-main transition-colors" disabled>Previous</button>
+                    <div class="flex space-x-2">
+                        <button class="px-3 py-1 bg-blue text-white rounded">1</button>
+                        <button class="px-3 py-1 text-gray-600 hover:text-main transition-colors">2</button>
+                        <button class="px-3 py-1 text-gray-600 hover:text-main transition-colors">3</button>
+                        <span class="px-3 py-1 text-gray-500">...</span>
+                        <button class="px-3 py-1 text-gray-600 hover:text-main transition-colors">10</button>
+                    </div>
+                    <button class="px-4 py-2 text-main hover:text-blue-600 transition-colors">Next</button>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <aside class="lg:flex-1 lg:sticky lg:top-8 lg:max-h-screen lg:overflow-y-auto">
+                <!-- Author Info -->
+                <div class="mb-6">
+                    <div class="flex items-center mb-3">
+                        <img class="w-12" src="images/logo-symbol.svg" alt="">
+                        <div class="ml-3">
+                            <div class="font-bold text-main">Grytte</div>
+                            <div class="text-sm text-gray-600">The educational network</div>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-700">Grytte is a professional networking and educational platform that connects students, professionals, and organizations. It helps users discover and follow industry organizations, find professional certifications, and locate training providers and educational institutions.</p>
+                </div>
+                <!-- Vertical ad -->
+                <img src="images/vertical-ad.png" alt="" class="w-full object-cover rounded-lg shadow-lg">
+            </aside>
+        </section>
+    </main>
+    
+    <footer class="w-full flex text-main bg-[#BCC6D9] text-main p-12">
+        <div class="w-full">
+        <div class="flex justify-between items-center mb-6">
+            <p class="font-bold text-xl">Grytte, Inc.</p>
+        </div>
+        <div class="mb-8">
+            <p>Headquarters:</p>
+            <p>100 East Pine Street, Suite #110,</p>
+            <p>Orlando, FL 32801 USA</p>
+        </div>
+        <div class="mb-8">
+            <p>General Email:</p>
+            <p>info@grytte.com</p>
+        </div>
+        <div class="mb-8">
+            <p>Industry & Academic Partnerships:</p>
+            <p>partners@grytte.com</p>
+        </div>
+        <div class="mb-8">
+            <p class="mb-2">Follow Grytte</p>
+            <div class="flex gap-3">
+            <a href="https://www.facebook.com/grytteinc" target="_blank" rel="noopener noreferrer">
+                <img src="images/icons/facebook-icon.svg" alt="Facebook" class="w-12">
+            </a>
+            <a href="https://www.linkedin.com/company/grytteinc/" target="_blank" rel="noopener noreferrer">
+                <img src="images/icons/linkedin-icon.svg" alt="linkedin" class="w-12">
+            </a>
+            <a href="https://www.grytte.com/" target="_blank" rel="noopener noreferrer">
+                <img src="images/icons/logo-symbol-grytte.svg" alt="grytte" class="w-12">
+            </a>
+            <a href="https://www.youtube.com/@GRYTTEINC" target="_blank" rel="noopener noreferrer">
+                <img src="images/icons/youtube-icon.svg" alt="youtube" class="w-12">
+            </a>
+            <a href="https://www.pinterest.com/grytteinc/" target="_blank" rel="noopener noreferrer">
+                <img src="images/icons/pinterest-icon.svg" alt="pinterest" class="w-12">
+            </a>
+            <a href="https://www.reddit.com/user/grytte_inc/" target="_blank" rel="noopener noreferrer">
+                <img src="images/icons/reddit-icon.svg" alt="reddit" class="w-12">
+            </a>
+            </div>
+        </div>
+        <div>
+            <p>Grytte © 2025</p>
+        </div>
+        </div>
+        <div class="hidden lg:flex w-full justify-end items-center">
+        <img src="images/logo-symbol.svg" alt="grytte" class="w-1/3 h-auto opacity-10">
+        </div>
+    </footer>
+</body>
+</html>
